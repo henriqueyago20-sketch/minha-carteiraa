@@ -82,7 +82,7 @@ table{min-width:650px}td,th{padding:14px 15px}tbody tr:hover{background:#ffffff0
 @media(max-width:760px){main{padding:18px 13px 42px}.hero{padding:24px 20px;border-radius:22px}.hero h1{font-size:43px}.panel{padding:18px}#pluggyPanel{padding:18px}#pluggyPanel>.row{align-items:flex-start;flex-direction:column}#syncBanks{width:100%}.grid{grid-template-columns:1fr 1fr}#pluggyPanel .grid{grid-template-columns:1fr 1fr}canvas{height:220px}}
 @media(max-width:480px){.grid,#pluggyPanel .grid{grid-template-columns:1fr}.top{align-items:flex-start}.top .actions{width:100%;justify-content:space-between}.hero h1{font-size:38px}.balance{font-size:29px}}
 
-/* Tema premium 2.2.0 */
+/* Tema premium 3.0.0 */
 :root{--bg:#070b14;--panel:#111a2a;--muted:#9aa9bf;--line:#26354d;--green:#63e6b5;--purple:#b49aff;--cyan:#79d9ff}
 body{background:radial-gradient(ellipse at 12% -8%,#6846a933,transparent 35%),radial-gradient(ellipse at 94% 10%,#1a9a8b22,transparent 32%),linear-gradient(145deg,#070b14,#0d1728 58%,#080e19);background-attachment:fixed}
 main{max-width:1400px;padding:36px 34px 76px}
@@ -100,10 +100,54 @@ main{max-width:1400px;padding:36px 34px 76px}
 #bankStatus{border:1px solid #ffffff10;background:#ffffff08;border-radius:13px;padding:12px 14px}
 #music-widget{right:20px;bottom:20px}
 @media(max-width:760px){main{padding:18px 13px 48px}.hero{padding:25px 21px}.top{padding:8px 2px 16px}}
+
+/* 3.0 — painel editorial */
+body{background:radial-gradient(ellipse at 8% 0%,#20344d 0,transparent 36%),radial-gradient(ellipse at 95% 15%,#183b39 0,transparent 32%),#090f1b;background-attachment:fixed}
+main{max-width:1440px;margin:auto}
+.top{padding:20px 24px;border:1px solid #ffffff15;border-radius:22px;background:#111c2cdd;box-shadow:0 12px 36px #0003}
+.hero{background:linear-gradient(120deg,#192e43,#152333 55%,#163a38);border:1px solid #7fe5c533;box-shadow:0 20px 50px #0003;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-65px;top:-100px;width:290px;height:290px;border:1px solid #9ef5dc30;border-radius:50%;box-shadow:0 0 0 35px #9ef5dc08,0 0 0 70px #9ef5dc06;pointer-events:none}
+.panel{background:linear-gradient(145deg,#172337ed,#111a29f5);border:1px solid #ffffff14;box-shadow:0 12px 30px #0002}
+#pluggyPanel{border:1px solid #63d6b833;background:linear-gradient(150deg,#142637,#101a29 55%)}
+#pluggyPanel .panel{background:#0e1929aa;border:1px solid #ffffff12}
+.brand{letter-spacing:.14em}.version-pill{color:#8cebc9;border-color:#8cebc944}
+.balance{font-variant-numeric:tabular-nums;letter-spacing:-.035em}
+#app>.grid:first-of-type .panel{border-top:2px solid #a88bfa}
+#app>.grid:first-of-type .panel:nth-child(2){border-top-color:#43e0aa}
+.btn{transition:transform .15s,filter .15s}.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+@media(max-width:760px){.top{padding:14px}.hero:after{opacity:.5}}
+
+/* Acesso 3.1 — identidade visual e campos acessíveis */
+.login-premium{position:relative;isolation:isolate;overflow:hidden;max-width:460px;margin:8vh auto;padding:38px;border:1px solid #9dc5db38;border-radius:28px;background:linear-gradient(155deg,#1b3043f5,#101b2dfb 55%,#102b2af5);box-shadow:0 28px 90px #0008,0 0 45px #5ce5bc12;backdrop-filter:blur(20px)}
+.login-premium:before{content:"";position:absolute;z-index:-1;top:-120px;right:-100px;width:240px;height:240px;border:1px solid #7ee6c733;border-radius:50%;box-shadow:0 0 0 28px #7ee6c70a,0 0 0 56px #7ee6c708;pointer-events:none}
+.login-premium:hover{transform:none}
+.login-emblem{display:grid;place-items:center;width:54px;height:54px;border-radius:17px;margin-bottom:23px;background:linear-gradient(135deg,#78efc8,#5a9bcb);color:#102b32;font-size:27px;box-shadow:0 8px 28px #54e6b133}
+.login-premium .brand{font-size:10px;letter-spacing:.17em;color:#8de7c9}
+.login-premium h1{font-size:clamp(29px,5vw,38px);letter-spacing:-.05em;margin:10px 0 5px}
+.login-premium .muted{margin:0 0 24px;line-height:1.5}
+.login-premium .field{margin:16px 0;gap:8px}
+.login-premium .field input{background:#091421;border-color:#42546a;min-height:49px}
+.login-premium .field input:focus{border-color:#70e8bf;box-shadow:0 0 0 3px #70e8bf22}
+.password-wrap{position:relative}.password-wrap input{padding-right:85px}
+#togglePassword{position:absolute;right:7px;top:7px;bottom:7px;background:#223449;border:0;color:#d5e5ef;border-radius:8px;padding:0 10px;cursor:pointer;font-size:12px}
+.login-submit{width:100%;min-height:49px;background:linear-gradient(110deg,#8cf3ce,#4dd5ad);color:#102b27}
+.login-premium .remember{margin:18px 0;color:#d0dce7}.login-premium .remember input{accent-color:#64dfb6}
+.login-premium .login-hint{margin-top:16px;line-height:1.55}
+@media(max-width:500px){.login-premium{margin:5vh auto;padding:24px 20px;border-radius:22px}}
 </style></head>
 <body><main>
-<div id="login" class="login panel"><div class="brand">CARTEIRA PARTICULAR</div><h1>Bem-vindo de volta.</h1><p class="muted">Entre para acessar seu painel financeiro.</p><form id="loginForm"><div class="field"><label for="email">E-mail</label><input id="email" type="email" autocomplete="username" required></div><div class="field"><label for="password">Senha</label><input id="password" type="password" autocomplete="current-password" required></div><label class="remember"><input id="rememberEmail" type="checkbox"> Lembrar meu e-mail neste dispositivo</label><button class="btn" type="submit">Entrar na carteira</button><p class="login-hint">Seu acesso permanece conectado com segurança. Para salvar a senha, use o gerenciador de senhas do navegador.</p></form><div id="loginStatus" class="status" role="status"></div><p class="foot">Se o projeto exigir confirmação de e-mail, confirme pelo link recebido antes de entrar.</p></div>
-<div id="app" class="hidden"><header class="top"><div><div class="brand">MINHA CARTEIRA <span style="color:#6c7890">/</span> DASHBOARD <span class="version-pill">VERSÃO 2.2.0</span></div><div class="muted" id="who"></div></div><div class="actions"><span class="pill"><i class="pulse"></i> DADOS SINCRONIZADOS</span><button id="logout" class="btn secondary">Sair</button></div></header>
+<div id="login" class="login panel login-premium">
+<div class="login-emblem" aria-hidden="true">◆</div>
+<div class="brand">MINHA CARTEIRA · ACESSO SEGURO</div>
+<h1>Bem-vindo de volta.</h1><p class="muted">Acesse seu patrimônio e acompanhe suas contas.</p>
+<form id="loginForm" autocomplete="on">
+<div class="field"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="username" placeholder="Seu e-mail" required></div>
+<div class="field"><label for="password">Senha</label><div class="password-wrap"><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Sua senha" required><button id="togglePassword" type="button" aria-label="Mostrar senha" aria-pressed="false">Mostrar</button></div></div>
+<label class="remember"><input id="rememberEmail" type="checkbox"> Lembrar meu e-mail neste dispositivo</label>
+<button class="btn login-submit" type="submit">Entrar na carteira</button>
+<p class="login-hint">Para lembrar a senha, aceite a opção “Salvar senha” do navegador ao entrar. A sessão também permanece conectada neste dispositivo até você sair. Use apenas em dispositivos pessoais.</p>
+</form><div id="loginStatus" class="status" role="status"></div></div>
+<div id="app" class="hidden"><header class="top"><div><div class="brand">MINHA CARTEIRA <span style="color:#6c7890">/</span> DASHBOARD <span class="version-pill">VERSÃO 3.0.0</span></div><div class="muted" id="who"></div></div><div class="actions"><span class="pill"><i class="pulse"></i> ATUALIZAÇÃO AUTOMÁTICA</span><button id="logout" class="btn secondary">Sair</button></div></header>
 <section class="hero"><div class="eyebrow">PATRIMÔNIO FINANCEIRO</div><h1 id="total">—</h1><div class="muted" id="updated">Aguardando dados…</div></section>
 <div class="grid"><section class="panel"><div class="muted"><span class="dot" style="background:var(--purple)"></span>NUBANK</div><div class="balance" id="nubankValue">R$ 4.000,00</div><div class="muted">Conta + investimentos ativos</div></section><section class="panel"><div class="muted"><span class="dot" style="background:var(--green)"></span>PICPAY</div><div class="balance" id="picpayValue">R$ 7.060,00</div><div class="muted">Conta + investimentos ativos</div></section></div>
 <div class="grid section"><section class="panel"><div class="row"><strong>Distribuição</strong><span class="muted">Por instituição</span></div><div class="bar"><span id="nubankBar" style="width:36.2%"></span><span id="picpayBar" style="width:63.8%"></span></div><div class="row muted"><span id="nubankPct">Nubank 36,2%</span><span id="picpayPct">PicPay 63,8%</span></div></section><section class="panel"><div class="row"><strong>Meta de patrimônio</strong><strong id="goalPct" class="green">55,3%</strong></div><div class="progress"><span id="goalBar" style="width:55.3%"></span></div><div class="row muted"><span id="goalText">R$ 11.060 de R$ 20.000</span><span id="leftText">Faltam R$ 8.940</span></div></section></div>
@@ -120,7 +164,7 @@ main{max-width:1400px;padding:36px 34px 76px}
 </section>
 <section class="panel section"><div class="row"><h2>Evolução do patrimônio</h2><span class="muted">Histórico salvo</span></div><div class="chartwrap"><canvas id="chart" width="1100" height="300" aria-label="Gráfico de evolução patrimonial"></canvas></div><div id="emptyChart" class="muted">Sincronize seus bancos para acompanhar a evolução do patrimônio.</div></section>
 <section class="panel section"><h2>Últimos registros</h2><div class="tablewrap"><table><thead><tr><th>Data</th><th>Nubank</th><th>PicPay</th><th>Total</th><th>Rendimento informado</th></tr></thead><tbody id="historyRows"></tbody></table></div></section>
-<p class="foot">A área “Contas conectadas” consulta os dados bancários pela integração segura no servidor. A consulta automática ocorre ao entrar e a cada 5 minutos enquanto o painel estiver aberto; isso é atualização periódica, não tempo real instantâneo. A sincronização bancária salva automaticamente um registro diário no histórico; sincronizações com os mesmos valores no mesmo dia não criam pontos duplicados; se os saldos mudarem, uma nova fotografia é registrada. A atualização depende também da frequência de atualização disponibilizada pelo Pluggy e pelos bancos. Versão 2.2.0. A chave pública do Supabase fica no navegador; nunca coloque aqui uma chave secreta ou senha bancária. A segurança depende do login e das políticas RLS do banco.</p></div>
+<p class="foot">A área “Contas conectadas” consulta os dados bancários pela integração segura no servidor. A consulta automática ocorre ao entrar e a cada 5 minutos enquanto o painel estiver aberto; isso é atualização periódica, não tempo real instantâneo. A sincronização bancária salva automaticamente um registro diário no histórico; sincronizações com os mesmos valores no mesmo dia não criam pontos duplicados; se os saldos mudarem, uma nova fotografia é registrada. A atualização depende também da frequência de atualização disponibilizada pelo Pluggy e pelos bancos. Versão 3.0.0. A chave pública do Supabase fica no navegador; nunca coloque aqui uma chave secreta ou senha bancária. A segurança depende do login e das políticas RLS do banco.</p></div>
 </main>
 <script>
 const SUPABASE_URL='https://georpklgxyqdfofhaktw.supabase.co';
@@ -134,8 +178,9 @@ let user=null,chartRows=[],syncInProgress=false,lastBankSyncAt=0;
 const AUTO_SYNC_MS=5*60*1000;
 function status(id,msg,error=false){$(id).textContent=msg;$(id).classList.toggle('error',error)}
 function animateMoney(el,target){const start=performance.now(),duration=850;const from=Number(el.dataset.value||0);function tick(now){const p=Math.min(1,(now-start)/duration),e=1-Math.pow(1-p,3),v=from+(target-from)*e;el.textContent=money(v);if(p<1)requestAnimationFrame(tick);else el.dataset.value=target}requestAnimationFrame(tick)}
+$('togglePassword').addEventListener('click',()=>{const p=$('password'),b=$('togglePassword');const show=p.type==='password';p.type=show?'text':'password';b.textContent=show?'Ocultar':'Mostrar';b.setAttribute('aria-label',show?'Ocultar senha':'Mostrar senha');b.setAttribute('aria-pressed',String(show))});
 $('loginForm').addEventListener('submit',async e=>{e.preventDefault();const email=$('email').value.trim();try{if($('rememberEmail').checked)localStorage.setItem('minhaCarteiraRememberEmail',email);else localStorage.removeItem('minhaCarteiraRememberEmail')}catch(_){}status('loginStatus','Entrando…');const {data,error}=await db.auth.signInWithPassword({email,password:$('password').value});if(error){status('loginStatus',error.message,true);return}user=data.user;await showApp()});
-$('logout').onclick=async()=>{await db.auth.signOut();user=null;$('app').classList.add('hidden');$('login').classList.remove('hidden')};
+$('logout').onclick=async()=>{await db.auth.signOut();user=null;$('password').value='';$('password').type='password';$('togglePassword').textContent='Mostrar';$('togglePassword').setAttribute('aria-label','Mostrar senha');$('togglePassword').setAttribute('aria-pressed','false');$('app').classList.add('hidden');$('login').classList.remove('hidden')};
 async function showApp(){$('login').classList.add('hidden');$('app').classList.remove('hidden');$('who').textContent=user.email||'Conta conectada';await loadData();await syncBanks({automatic:true})}
 async function loadData(){
   const {data:wallet,error:walletError}=await db.from('carteira').select('meta').eq('user_id',user.id).maybeSingle();
@@ -252,38 +297,23 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden && user &&
 (async()=>{const {data}=await db.auth.getSession();if(data.session){user=data.session.user;await showApp()}})();
 </script>
 <style>
-#music-widget{position:fixed;right:18px;bottom:18px;z-index:9999;font:600 12px system-ui,sans-serif;color:#fff}
-#music-toggle{width:46px;height:46px;display:grid;place-items:center;border:1px solid #ffffff28;border-radius:50%;background:linear-gradient(145deg,#293b58f5,#111c2df5);color:#fff;font-size:20px;box-shadow:0 8px 28px #0007;cursor:pointer;backdrop-filter:blur(12px)}
-#music-toggle:hover{transform:translateY(-2px);border-color:#63e6b5;box-shadow:0 10px 30px #63e6b522}
-#music-panel{display:none;width:230px;margin-bottom:10px;padding:12px;background:#101a2af5;border:1px solid #ffffff20;border-radius:16px;box-shadow:0 14px 38px #0008}
-#music-panel.open{display:block}
-#music-panel .music-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px}
-#music-panel .music-heading button{border:0;background:transparent;color:#fff;font-size:20px;cursor:pointer}
-#music-panel iframe{display:block;width:204px;height:115px;border:0;border-radius:9px}
-#music-note{font-size:11px;color:#aab8cc;line-height:1.4;margin-top:8px}
-@media(max-width:600px){#music-widget{right:12px;bottom:12px}#music-panel{width:218px}#music-panel iframe{width:192px;height:108px}}
+#music-widget{position:fixed;right:18px;bottom:18px;z-index:9999;display:flex;align-items:center;gap:8px}
+#music-toggle{width:48px;height:48px;border:1px solid #ffffff30;border-radius:50%;background:#17263b;color:white;font-size:21px;cursor:pointer;box-shadow:0 8px 28px #0006}
+#music-message{display:none;max-width:240px;background:#17263b;border:1px solid #ffffff30;border-radius:12px;padding:12px;font-size:12px;color:#e1e9f5}
 </style>
-<div id="music-widget" aria-label="Controles de música">
-  <div id="music-panel">
-    <div class="music-heading"><span>♫ Trilha sonora</span><button type="button" id="music-close" aria-label="Fechar player">×</button></div>
-    <iframe id="music-frame" src="about:blank" title="Música do YouTube" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-    <div id="music-note">Toque no botão para iniciar a música. A reprodução automática com som pode ser bloqueada pelo navegador.</div>
-  </div>
-  <button id="music-toggle" type="button" aria-expanded="false" aria-controls="music-panel" title="Abrir música">♫</button>
-</div>
+<div id="music-widget" hidden><span id="music-message" role="status"></span><button id="music-toggle" type="button" aria-label="Reproduzir música" title="Música">♫</button></div>
+<audio id="local-music" src="./musica.mp3" preload="none" loop></audio>
 <script>
 (()=>{
-  const toggle=document.getElementById('music-toggle');
-  const panel=document.getElementById('music-panel');
-  const close=document.getElementById('music-close');
-  const frame=document.getElementById('music-frame');
-  let loaded=false;
-  function setOpen(open){
-    panel.classList.toggle('open',open);toggle.setAttribute('aria-expanded',String(open));
-    if(open && !loaded){frame.src='https://www.youtube.com/embed/yn5mOWYY_5A?autoplay=1&controls=1&rel=0&playsinline=1';loaded=true;}
-  }
-  toggle.addEventListener('click',()=>setOpen(!panel.classList.contains('open')));
-  close.addEventListener('click',()=>setOpen(false));
+ const a=document.getElementById('local-music'), b=document.getElementById('music-toggle'), w=document.getElementById('music-widget'), m=document.getElementById('music-message');
+ w.hidden=false;
+ function message(t){m.textContent=t;m.style.display='block';setTimeout(()=>m.style.display='none',5000)}
+ function update(){b.textContent=a.paused?'♫':'Ⅱ';b.setAttribute('aria-label',a.paused?'Reproduzir música':'Pausar música');b.title=b.getAttribute('aria-label')}
+ async function play(){try{await a.play();update()}catch(e){update();if(a.error)message('Adicione o arquivo musica.mp3 ao site.');else message('Toque em ♫ para iniciar a música.')}}
+ b.addEventListener('click',()=>{if(a.paused)play();else{a.pause();update()}});
+ a.addEventListener('play',update);a.addEventListener('pause',update);a.addEventListener('error',()=>message('Arquivo musica.mp3 ainda não disponível.'));
+ // Navegadores podem bloquear áudio automático até a primeira interação.
+ a.preload='auto';play();
 })();
 </script>
 </body></html>
