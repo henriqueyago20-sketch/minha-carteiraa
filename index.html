@@ -34,6 +34,7 @@ main{position:relative;max-width:1180px;margin:auto;padding:30px 22px 60px}
 .actions{display:flex;gap:10px;flex-wrap:wrap}.field{display:grid;gap:7px;margin:13px 0}.field label{font-size:13px;color:#c0cada}
 .field input{width:100%;padding:13px 14px;border-radius:11px;border:1px solid #3b4c68;background:#0b1321;color:white;font:inherit;transition:border-color .2s,box-shadow .2s}
 .field input:focus{outline:0;border-color:#a98bff;box-shadow:0 0 0 3px #a98bff22}
+.remember{display:flex;align-items:center;gap:10px;margin:4px 0 17px;color:#c0cada;font-size:13px;cursor:pointer}.remember input{width:17px;height:17px;accent-color:#a991ff;cursor:pointer}.login-hint{font-size:12px;color:var(--muted);margin:10px 0 0;line-height:1.5}
 .status{min-height:22px;color:var(--muted);font-size:13px;margin-top:11px}.status.error{color:var(--red)}
 canvas{width:100%;height:260px;display:block}.chartwrap{position:relative}
 .tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:12px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-weight:600}
@@ -45,12 +46,47 @@ canvas{width:100%;height:260px;display:block}.chartwrap{position:relative}
 @keyframes pulse{70%{box-shadow:0 0 0 8px #43e0aa00}100%{box-shadow:0 0 0 0 #43e0aa00}}
 @media(max-width:680px){main{padding:18px 12px 38px}.grid{grid-template-columns:1fr}.panel{padding:17px}.hero{margin:22px 0 16px;padding:23px 20px}.hero h1{font-size:42px}canvas{height:220px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Refinamento visual: dashboard compacto, mais legível e responsivo */
+:root{--bg:#080d18;--panel:#111b2c;--muted:#9aabc2;--line:#273751;--green:#54e6b1;--purple:#a991ff;--cyan:#71d8ff}
+body{background:radial-gradient(ellipse at 8% 0%,#49347755,transparent 34%),radial-gradient(ellipse at 95% 12%,#126b6750,transparent 30%),#080d18}
+main{max-width:1320px;padding:34px 28px 70px}
+.top{padding:7px 2px 18px;border-bottom:1px solid #ffffff12}
+.brand{font-size:12px;letter-spacing:.2em;color:#d5def0}
+.hero{margin:26px 0 18px;padding:34px 38px;border-radius:28px;background:linear-gradient(115deg,#202d49f2,#17243bf2 55%,#193b43e8);border-color:#ffffff20;box-shadow:0 24px 80px #0006}
+.hero h1{font-size:clamp(42px,7vw,76px);letter-spacing:-.065em}
+.hero .eyebrow{color:#b9c9e2;font-size:11px;letter-spacing:.2em}
+.grid{gap:18px}
+.panel{border-radius:22px;background:linear-gradient(150deg,#17243aee,#101a2aee);border-color:#ffffff16;box-shadow:0 16px 45px #0004;padding:24px}
+.panel:hover{transform:translateY(-3px);border-color:#91a9d055}
+.balance{font-size:clamp(26px,3.5vw,39px);font-variant-numeric:tabular-nums}
+.section{margin-top:20px}
+.section h2{font-size:19px;font-weight:750}
+#pluggyPanel{padding:26px}
+#pluggyPanel>.row{align-items:center}
+#syncBanks{min-width:190px;padding:14px 20px;background:linear-gradient(110deg,#70efc0,#3cc89b);box-shadow:0 9px 26px #43e0aa28}
+#syncBanks:disabled{opacity:.7;cursor:wait;transform:none}
+#bankStatus{padding:11px 13px;border-radius:12px;background:#ffffff08}
+#pluggyPanel .grid .panel{min-height:145px;background:linear-gradient(145deg,#1b2a42,#142034);padding:20px}
+#pluggyPanel .grid .panel:nth-child(3){border-color:#43e0aa45;background:linear-gradient(145deg,#163b38,#132b30)}
+#pluggyPanel .grid .panel:nth-child(4){background:linear-gradient(145deg,#30283d,#211d30)}
+.bar,.progress{height:12px}
+.chartwrap{padding:10px 0 0}
+canvas{height:280px}
+.tablewrap{border:1px solid #ffffff10;border-radius:14px}
+table{min-width:650px}td,th{padding:14px 15px}tbody tr:hover{background:#ffffff08}
+.btn{border-radius:13px;letter-spacing:.01em}
+.btn.secondary{background:#202e46;border-color:#40516d}
+.login{margin:9vh auto;padding:30px}
+.foot{max-width:900px;opacity:.8}
+@media(max-width:760px){main{padding:18px 13px 42px}.hero{padding:24px 20px;border-radius:22px}.hero h1{font-size:43px}.panel{padding:18px}#pluggyPanel{padding:18px}#pluggyPanel>.row{align-items:flex-start;flex-direction:column}#syncBanks{width:100%}.grid{grid-template-columns:1fr 1fr}#pluggyPanel .grid{grid-template-columns:1fr 1fr}canvas{height:220px}}
+@media(max-width:480px){.grid,#pluggyPanel .grid{grid-template-columns:1fr}.top{align-items:flex-start}.top .actions{width:100%;justify-content:space-between}.hero h1{font-size:38px}.balance{font-size:29px}}
 </style></head>
 <body><main>
-<div id="login" class="login panel"><div class="brand">CARTEIRA PARTICULAR</div><h1>Bem-vindo de volta.</h1><p class="muted">Entre para acessar seu painel financeiro.</p><form id="loginForm"><div class="field"><label for="email">E-mail</label><input id="email" type="email" autocomplete="username" required></div><div class="field"><label for="password">Senha</label><input id="password" type="password" autocomplete="current-password" required></div><button class="btn" type="submit">Entrar na carteira</button></form><div id="loginStatus" class="status" role="status"></div><p class="foot">Se o projeto exigir confirmação de e-mail, confirme pelo link recebido antes de entrar.</p></div>
+<div id="login" class="login panel"><div class="brand">CARTEIRA PARTICULAR</div><h1>Bem-vindo de volta.</h1><p class="muted">Entre para acessar seu painel financeiro.</p><form id="loginForm"><div class="field"><label for="email">E-mail</label><input id="email" type="email" autocomplete="username" required></div><div class="field"><label for="password">Senha</label><input id="password" type="password" autocomplete="current-password" required></div><label class="remember"><input id="rememberEmail" type="checkbox"> Lembrar meu e-mail neste dispositivo</label><button class="btn" type="submit">Entrar na carteira</button><p class="login-hint">Seu acesso permanece conectado com segurança. Para salvar a senha, use o gerenciador de senhas do navegador.</p></form><div id="loginStatus" class="status" role="status"></div><p class="foot">Se o projeto exigir confirmação de e-mail, confirme pelo link recebido antes de entrar.</p></div>
 <div id="app" class="hidden"><header class="top"><div><div class="brand">MINHA CARTEIRA <span style="color:#6c7890">/</span> DASHBOARD</div><div class="muted" id="who"></div></div><div class="actions"><span class="pill"><i class="pulse"></i> DADOS SINCRONIZADOS</span><button id="logout" class="btn secondary">Sair</button></div></header>
-<section class="hero"><div class="eyebrow">PATRIMÔNIO INVESTIDO</div><h1 id="total">R$ 11.060,00</h1><div class="muted" id="updated">Aguardando dados…</div></section>
-<div class="grid"><section class="panel"><div class="muted"><span class="dot" style="background:var(--purple)"></span>NUBANK</div><div class="balance" id="nubankValue">R$ 4.000,00</div><div class="muted">Saldo informado</div></section><section class="panel"><div class="muted"><span class="dot" style="background:var(--green)"></span>PICPAY</div><div class="balance" id="picpayValue">R$ 7.060,00</div><div class="muted">Saldo informado</div></section></div>
+<section class="hero"><div class="eyebrow">PATRIMÔNIO FINANCEIRO</div><h1 id="total">—</h1><div class="muted" id="updated">Aguardando dados…</div></section>
+<div class="grid"><section class="panel"><div class="muted"><span class="dot" style="background:var(--purple)"></span>NUBANK</div><div class="balance" id="nubankValue">R$ 4.000,00</div><div class="muted">Conta + investimentos ativos</div></section><section class="panel"><div class="muted"><span class="dot" style="background:var(--green)"></span>PICPAY</div><div class="balance" id="picpayValue">R$ 7.060,00</div><div class="muted">Conta + investimentos ativos</div></section></div>
 <div class="grid section"><section class="panel"><div class="row"><strong>Distribuição</strong><span class="muted">Por instituição</span></div><div class="bar"><span id="nubankBar" style="width:36.2%"></span><span id="picpayBar" style="width:63.8%"></span></div><div class="row muted"><span id="nubankPct">Nubank 36,2%</span><span id="picpayPct">PicPay 63,8%</span></div></section><section class="panel"><div class="row"><strong>Meta de patrimônio</strong><strong id="goalPct" class="green">55,3%</strong></div><div class="progress"><span id="goalBar" style="width:55.3%"></span></div><div class="row muted"><span id="goalText">R$ 11.060 de R$ 20.000</span><span id="leftText">Faltam R$ 8.940</span></div></section></div>
 <section class="panel section" id="pluggyPanel">
 <div class="row"><div><h2>Contas conectadas</h2><div class="muted">Dados consultados diretamente no Nubank e PicPay</div></div><button id="syncBanks" class="btn">Sincronizar bancos</button></div>
@@ -63,26 +99,34 @@ canvas{width:100%;height:260px;display:block}.chartwrap{position:relative}
 </div>
 <div class="section"><h2>Investimentos encontrados</h2><div class="tablewrap"><table><thead><tr><th>Instituição</th><th>Aplicação</th><th>Tipo</th><th>Taxa</th><th>Saldo ativo</th></tr></thead><tbody id="bankInvestmentRows"><tr><td colspan="5" class="muted">Aguardando sincronização.</td></tr></tbody></table></div></div>
 </section>
-<section class="panel section"><div class="row"><h2>Evolução do patrimônio</h2><span class="muted">Histórico salvo</span></div><div class="chartwrap"><canvas id="chart" width="1100" height="300" aria-label="Gráfico de evolução patrimonial"></canvas></div><div id="emptyChart" class="muted">Salve atualizações para construir seu histórico.</div></section>
-<section class="panel section"><h2>Atualizar investimentos</h2><p class="muted">Informe os saldos atuais. O painel registra cada atualização no histórico.</p><form id="updateForm"><div class="grid"><div class="field"><label for="nubank">Saldo Nubank (R$)</label><input id="nubank" type="number" min="0" step="0.01" required></div><div class="field"><label for="picpay">Saldo PicPay (R$)</label><input id="picpay" type="number" min="0" step="0.01" required></div><div class="field"><label for="meta">Meta (R$)</label><input id="meta" type="number" min="1" step="0.01" value="20000" required></div><div class="field"><label for="rendimento">Rendimento desde a última atualização (R$)</label><input id="rendimento" type="number" step="0.01" value="0"></div></div><div class="actions"><button class="btn" type="submit">Salvar atualização</button><button class="btn secondary" type="button" id="refresh">Recarregar dados</button></div></form><div id="appStatus" class="status" role="status"></div></section>
+<section class="panel section"><div class="row"><h2>Evolução do patrimônio</h2><span class="muted">Histórico salvo</span></div><div class="chartwrap"><canvas id="chart" width="1100" height="300" aria-label="Gráfico de evolução patrimonial"></canvas></div><div id="emptyChart" class="muted">Sincronize seus bancos para acompanhar a evolução do patrimônio.</div></section>
 <section class="panel section"><h2>Últimos registros</h2><div class="tablewrap"><table><thead><tr><th>Data</th><th>Nubank</th><th>PicPay</th><th>Total</th><th>Rendimento informado</th></tr></thead><tbody id="historyRows"></tbody></table></div></section>
-<p class="foot">A área “Contas conectadas” consulta os dados bancários pela integração segura no servidor. A sincronização bancária salva automaticamente um registro diário no histórico; sincronizações com os mesmos valores no mesmo dia não criam pontos duplicados; se os saldos mudarem, uma nova fotografia é registrada. O formulário manual continua disponível. A chave pública do Supabase fica no navegador; nunca coloque aqui uma chave secreta ou senha bancária. A segurança depende do login e das políticas RLS do banco.</p></div>
+<p class="foot">A área “Contas conectadas” consulta os dados bancários pela integração segura no servidor. A sincronização bancária salva automaticamente um registro diário no histórico; sincronizações com os mesmos valores no mesmo dia não criam pontos duplicados; se os saldos mudarem, uma nova fotografia é registrada. A atualização é feita pela integração bancária. A chave pública do Supabase fica no navegador; nunca coloque aqui uma chave secreta ou senha bancária. A segurança depende do login e das políticas RLS do banco.</p></div>
 </main>
 <script>
 const SUPABASE_URL='https://georpklgxyqdfofhaktw.supabase.co';
 const SUPABASE_KEY='sb_publishable_lPEwATPn-vRWFajLucCSEA_KYssOL4u';
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 const $=id=>document.getElementById(id);
+// Guarda somente o e-mail quando o usuário marca a opção; nunca armazena a senha.
+try{const savedEmail=localStorage.getItem('minhaCarteiraRememberEmail');if(savedEmail){$('email').value=savedEmail;$('rememberEmail').checked=true}}catch(_){}
 const money=v=>Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 let user=null,chartRows=[];
 function status(id,msg,error=false){$(id).textContent=msg;$(id).classList.toggle('error',error)}
 function animateMoney(el,target){const start=performance.now(),duration=850;const from=Number(el.dataset.value||0);function tick(now){const p=Math.min(1,(now-start)/duration),e=1-Math.pow(1-p,3),v=from+(target-from)*e;el.textContent=money(v);if(p<1)requestAnimationFrame(tick);else el.dataset.value=target}requestAnimationFrame(tick)}
-$('loginForm').addEventListener('submit',async e=>{e.preventDefault();status('loginStatus','Entrando…');const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){status('loginStatus',error.message,true);return}user=data.user;await showApp()});
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();const email=$('email').value.trim();try{if($('rememberEmail').checked)localStorage.setItem('minhaCarteiraRememberEmail',email);else localStorage.removeItem('minhaCarteiraRememberEmail')}catch(_){}status('loginStatus','Entrando…');const {data,error}=await db.auth.signInWithPassword({email,password:$('password').value});if(error){status('loginStatus',error.message,true);return}user=data.user;await showApp()});
 $('logout').onclick=async()=>{await db.auth.signOut();user=null;$('app').classList.add('hidden');$('login').classList.remove('hidden')};
 async function showApp(){$('login').classList.add('hidden');$('app').classList.remove('hidden');$('who').textContent=user.email||'Conta conectada';await loadData()}
-async function loadData(){status('appStatus','Carregando…');const {data:wallet,error}=await db.from('carteira').select('*').eq('user_id',user.id).maybeSingle();if(error){status('appStatus','Erro ao ler carteira: '+error.message,true);return}let w=wallet;if(!w){const {data,error:insertError}=await db.from('carteira').insert({user_id:user.id,nubank:4000,picpay:7060,meta:20000}).select().single();if(insertError){status('appStatus','Não foi possível criar sua carteira: '+insertError.message,true);return}w=data}
-$('nubank').value=w.nubank;$('picpay').value=w.picpay;$('meta').value=w.meta;$('rendimento').value=0;render(w);const {data:rows,error:histError}=await db.from('historico').select('*').eq('user_id',user.id).order('data',{ascending:true}).order('id',{ascending:true}).limit(100);if(histError){status('appStatus','Carteira carregada, mas houve erro no histórico: '+histError.message,true);return}renderHistory(rows||[]);status('appStatus','Dados sincronizados.')}
-function render(w){let n=Number(w.nubank),p=Number(w.picpay),t=n+p,m=Number(w.meta)||20000,a=t?n/t*100:0,b=t?p/t*100:0,g=Math.min(100,t/m*100);animateMoney($('total'),t);animateMoney($('nubankValue'),n);animateMoney($('picpayValue'),p);$('nubankBar').style.width=a+'%';$('picpayBar').style.width=b+'%';$('nubankPct').textContent='Nubank '+a.toFixed(1).replace('.',',')+'%';$('picpayPct').textContent='PicPay '+b.toFixed(1).replace('.',',')+'%';$('goalPct').textContent=g.toFixed(1).replace('.',',')+'%';$('goalBar').style.width=g+'%';$('goalText').textContent=money(t)+' de '+money(m);$('leftText').textContent=t>=m?'Meta alcançada!':'Faltam '+money(m-t);$('updated').textContent='Última atualização: '+new Date(w.atualizado_em||Date.now()).toLocaleString('pt-BR')}
+async function loadData(){
+  const {data:wallet,error:walletError}=await db.from('carteira').select('meta').eq('user_id',user.id).maybeSingle();
+  if(walletError){status('bankStatus','Não foi possível carregar as configurações: '+walletError.message,true);return}
+  const {data:rows,error:histError}=await db.from('historico').select('*').eq('user_id',user.id).order('data',{ascending:true}).order('id',{ascending:true}).limit(300);
+  if(histError){status('bankStatus','Não foi possível carregar o histórico: '+histError.message,true);return}
+  const history=rows||[];renderHistory(history);
+  if(history.length){const latest=history[history.length-1];render({...latest,meta:wallet?.meta||20000});}
+  else{$('total').textContent='—';$('nubankValue').textContent='—';$('picpayValue').textContent='—';$('updated').textContent='Faça sua primeira sincronização bancária.';}
+}
+function render(w){let n=Number(w.nubank),p=Number(w.picpay),t=n+p,m=Number(w.meta)||20000,a=t?n/t*100:0,b=t?p/t*100:0,g=Math.min(100,t/m*100);animateMoney($('total'),t);animateMoney($('nubankValue'),n);animateMoney($('picpayValue'),p);$('nubankBar').style.width=a+'%';$('picpayBar').style.width=b+'%';$('nubankPct').textContent='Nubank '+a.toFixed(1).replace('.',',')+'%';$('picpayPct').textContent='PicPay '+b.toFixed(1).replace('.',',')+'%';$('goalPct').textContent=g.toFixed(1).replace('.',',')+'%';$('goalBar').style.width=g+'%';$('goalText').textContent=money(t)+' de '+money(m);$('leftText').textContent=t>=m?'Meta alcançada!':'Faltam '+money(m-t);$('updated').textContent='Patrimônio registrado em '+new Date((w.data||new Date().toISOString().slice(0,10))+'T12:00:00').toLocaleDateString('pt-BR')}
 function renderHistory(rows){chartRows=rows.slice();$('historyRows').replaceChildren();for(const r of rows.slice().reverse().slice(0,15)){const tr=document.createElement('tr');[new Date(r.data+'T12:00:00').toLocaleDateString('pt-BR'),money(r.nubank),money(r.picpay),money(Number(r.nubank)+Number(r.picpay)),money(r.rendimento)].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td)});$('historyRows').appendChild(tr)}draw(rows);$('emptyChart').style.display=rows.length?'none':'block'}
 function draw(rows){const c=$('chart'),ctx=c.getContext('2d'),W=c.width,H=c.height;ctx.clearRect(0,0,W,H);if(!rows.length)return;const vals=rows.map(r=>Number(r.nubank)+Number(r.picpay));let lo=Math.min(...vals),hi=Math.max(...vals);if(lo===hi){lo=Math.max(0,lo*.95);hi=hi*1.05||1}const x=i=>rows.length===1?W/2:55+i*(W-100)/(rows.length-1),y=v=>H-42-(v-lo)/(hi-lo)*(H-90);
 ctx.strokeStyle='#293750';ctx.lineWidth=1;ctx.font='14px system-ui';for(let i=0;i<4;i++){let yy=25+i*(H-70)/3;ctx.beginPath();ctx.moveTo(45,yy);ctx.lineTo(W-25,yy);ctx.stroke()}
@@ -90,9 +134,6 @@ const grad=ctx.createLinearGradient(0,25,0,H-35);grad.addColorStop(0,'rgba(67,22
 ctx.beginPath();vals.forEach((v,i)=>i?ctx.lineTo(x(i),y(v)):ctx.moveTo(x(i),y(v)));ctx.lineTo(x(vals.length-1),H-35);ctx.lineTo(x(0),H-35);ctx.closePath();ctx.fillStyle=grad;ctx.fill();
 ctx.beginPath();vals.forEach((v,i)=>i?ctx.lineTo(x(i),y(v)):ctx.moveTo(x(i),y(v)));ctx.strokeStyle='#43e0aa';ctx.lineWidth=4;ctx.lineJoin='round';ctx.lineCap='round';ctx.shadowColor='#43e0aa66';ctx.shadowBlur=12;ctx.stroke();ctx.shadowBlur=0;
 ctx.fillStyle='#43e0aa';vals.forEach((v,i)=>{ctx.beginPath();ctx.arc(x(i),y(v),5,0,Math.PI*2);ctx.fill()});ctx.fillStyle='#aab8cc';ctx.font='14px system-ui';ctx.fillText(money(hi),48,18);ctx.fillText(money(lo),48,H-8)}
-$('updateForm').addEventListener('submit',async e=>{e.preventDefault();const n=Number($('nubank').value),p=Number($('picpay').value),m=Number($('meta').value),r=Number($('rendimento').value||0);if([n,p,m,r].some(v=>!Number.isFinite(v))||n<0||p<0||m<=0){status('appStatus','Confira os valores informados.',true);return}status('appStatus','Salvando…');const {error}=await db.from('carteira').upsert({user_id:user.id,nubank:n,picpay:p,meta:m,atualizado_em:new Date().toISOString()},{onConflict:'user_id'});if(error){status('appStatus','Erro ao salvar carteira: '+error.message,true);return}const {error:he}=await db.from('historico').insert({user_id:user.id,nubank:n,picpay:p,aporte:0,rendimento:r,data:new Date().toISOString().slice(0,10)});if(he){status('appStatus','Saldos atualizados, mas não foi possível salvar o histórico: '+he.message,true);await loadData();return}await loadData();status('appStatus','Atualização salva e sincronizada com seus outros dispositivos.')});
-$('refresh').onclick=loadData;
-
 function collection(obj, names){
   if(!obj) return [];
   if(Array.isArray(obj)) return obj;
@@ -175,10 +216,28 @@ async function syncBanks(){
     }
     await loadData();
     const when=result.consultadoEm?new Date(result.consultadoEm).toLocaleString('pt-BR'):new Date().toLocaleString('pt-BR');
-    status('bankStatus',`Sincronização concluída em ${when}. Histórico atualizado com patrimônio de ${money(cash+invest)}. ${ni.length+pi.length} aplicações ativas encontradas.`);
+    status('bankStatus',`Sincronização concluída em ${when}. Patrimônio de ${money(cash+invest)} registrado no histórico. ${ni.length+pi.length} aplicações ativas encontradas.`);
   }catch(error){status('bankStatus',error.message||'Não foi possível sincronizar os bancos.',true)}
   finally{button.disabled=false;button.textContent='Sincronizar bancos'}
 }
 $('syncBanks').addEventListener('click',syncBanks);
 (async()=>{const {data}=await db.auth.getSession();if(data.session){user=data.session.user;await showApp()}})();
-</script></body></html>
+</script>
+<style>
+#music-player{position:fixed;right:18px;bottom:18px;z-index:9999;width:300px;padding:10px;background:rgba(15,23,42,.96);border:1px solid rgba(255,255,255,.16);border-radius:14px;box-shadow:0 10px 32px rgba(0,0,0,.38);color:#fff;font:600 13px system-ui,sans-serif}
+#music-player .music-heading{display:flex;align-items:center;gap:8px;margin:0 0 8px}
+#music-player .music-heading span{opacity:.8;font-weight:400;margin-left:auto}
+#music-player iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:8px}
+@media(max-width:600px){#music-player{right:10px;bottom:10px;width:min(230px,calc(100vw - 20px));padding:8px}}
+</style>
+<div id="music-player" aria-label="Player de música do YouTube">
+  <div class="music-heading">♫ Trilha sonora <span>YouTube</span></div>
+  <iframe
+    src="https://www.youtube-nocookie.com/embed/yn5mOWYY_5A?autoplay=0&controls=1&rel=0&playsinline=1"
+    title="Música do YouTube"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen>
+  </iframe>
+</div>
+</body></html>
