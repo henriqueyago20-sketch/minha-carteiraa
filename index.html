@@ -81,16 +81,35 @@ table{min-width:650px}td,th{padding:14px 15px}tbody tr:hover{background:#ffffff0
 .foot{max-width:900px;opacity:.8}
 @media(max-width:760px){main{padding:18px 13px 42px}.hero{padding:24px 20px;border-radius:22px}.hero h1{font-size:43px}.panel{padding:18px}#pluggyPanel{padding:18px}#pluggyPanel>.row{align-items:flex-start;flex-direction:column}#syncBanks{width:100%}.grid{grid-template-columns:1fr 1fr}#pluggyPanel .grid{grid-template-columns:1fr 1fr}canvas{height:220px}}
 @media(max-width:480px){.grid,#pluggyPanel .grid{grid-template-columns:1fr}.top{align-items:flex-start}.top .actions{width:100%;justify-content:space-between}.hero h1{font-size:38px}.balance{font-size:29px}}
+
+/* Tema premium 2.2.0 */
+:root{--bg:#070b14;--panel:#111a2a;--muted:#9aa9bf;--line:#26354d;--green:#63e6b5;--purple:#b49aff;--cyan:#79d9ff}
+body{background:radial-gradient(ellipse at 12% -8%,#6846a933,transparent 35%),radial-gradient(ellipse at 94% 10%,#1a9a8b22,transparent 32%),linear-gradient(145deg,#070b14,#0d1728 58%,#080e19);background-attachment:fixed}
+main{max-width:1400px;padding:36px 34px 76px}
+.top{padding:12px 16px 22px;border-bottom:1px solid #ffffff16;backdrop-filter:blur(14px)}
+.brand{font-size:12px;letter-spacing:.22em;color:#e1e8f5}
+.hero{padding:42px 44px;border-radius:30px;background:linear-gradient(115deg,#202d49f5,#17243bf2 55%,#16413ee8);border:1px solid #ffffff25;box-shadow:0 28px 90px #0007}
+.hero:after{width:380px;height:380px;right:-90px;top:-210px;background:#9d7bff26}
+.hero h1{font-size:clamp(44px,7vw,82px)}
+.panel{background:linear-gradient(150deg,#17243aef,#101827f5);border:1px solid #ffffff19;border-radius:24px;box-shadow:0 18px 54px #0005;backdrop-filter:blur(16px)}
+.panel:hover{border-color:#9eb7dc55;box-shadow:0 24px 62px #0006}
+.grid{gap:20px}.section{margin-top:22px}
+.balance{font-size:clamp(28px,3.7vw,42px);letter-spacing:-.045em}
+.btn{box-shadow:0 8px 24px #a88aff20}.pill{letter-spacing:.08em}
+.version-pill{display:inline-flex;align-items:center;margin-left:10px;padding:5px 9px;border:1px solid #ffffff20;border-radius:99px;color:#b9c8df;font-size:10px;letter-spacing:.08em;vertical-align:middle;background:#ffffff08}
+#bankStatus{border:1px solid #ffffff10;background:#ffffff08;border-radius:13px;padding:12px 14px}
+#music-widget{right:20px;bottom:20px}
+@media(max-width:760px){main{padding:18px 13px 48px}.hero{padding:25px 21px}.top{padding:8px 2px 16px}}
 </style></head>
 <body><main>
 <div id="login" class="login panel"><div class="brand">CARTEIRA PARTICULAR</div><h1>Bem-vindo de volta.</h1><p class="muted">Entre para acessar seu painel financeiro.</p><form id="loginForm"><div class="field"><label for="email">E-mail</label><input id="email" type="email" autocomplete="username" required></div><div class="field"><label for="password">Senha</label><input id="password" type="password" autocomplete="current-password" required></div><label class="remember"><input id="rememberEmail" type="checkbox"> Lembrar meu e-mail neste dispositivo</label><button class="btn" type="submit">Entrar na carteira</button><p class="login-hint">Seu acesso permanece conectado com segurança. Para salvar a senha, use o gerenciador de senhas do navegador.</p></form><div id="loginStatus" class="status" role="status"></div><p class="foot">Se o projeto exigir confirmação de e-mail, confirme pelo link recebido antes de entrar.</p></div>
-<div id="app" class="hidden"><header class="top"><div><div class="brand">MINHA CARTEIRA <span style="color:#6c7890">/</span> DASHBOARD</div><div class="muted" id="who"></div></div><div class="actions"><span class="pill"><i class="pulse"></i> DADOS SINCRONIZADOS</span><button id="logout" class="btn secondary">Sair</button></div></header>
+<div id="app" class="hidden"><header class="top"><div><div class="brand">MINHA CARTEIRA <span style="color:#6c7890">/</span> DASHBOARD <span class="version-pill">VERSÃO 2.2.0</span></div><div class="muted" id="who"></div></div><div class="actions"><span class="pill"><i class="pulse"></i> DADOS SINCRONIZADOS</span><button id="logout" class="btn secondary">Sair</button></div></header>
 <section class="hero"><div class="eyebrow">PATRIMÔNIO FINANCEIRO</div><h1 id="total">—</h1><div class="muted" id="updated">Aguardando dados…</div></section>
 <div class="grid"><section class="panel"><div class="muted"><span class="dot" style="background:var(--purple)"></span>NUBANK</div><div class="balance" id="nubankValue">R$ 4.000,00</div><div class="muted">Conta + investimentos ativos</div></section><section class="panel"><div class="muted"><span class="dot" style="background:var(--green)"></span>PICPAY</div><div class="balance" id="picpayValue">R$ 7.060,00</div><div class="muted">Conta + investimentos ativos</div></section></div>
 <div class="grid section"><section class="panel"><div class="row"><strong>Distribuição</strong><span class="muted">Por instituição</span></div><div class="bar"><span id="nubankBar" style="width:36.2%"></span><span id="picpayBar" style="width:63.8%"></span></div><div class="row muted"><span id="nubankPct">Nubank 36,2%</span><span id="picpayPct">PicPay 63,8%</span></div></section><section class="panel"><div class="row"><strong>Meta de patrimônio</strong><strong id="goalPct" class="green">55,3%</strong></div><div class="progress"><span id="goalBar" style="width:55.3%"></span></div><div class="row muted"><span id="goalText">R$ 11.060 de R$ 20.000</span><span id="leftText">Faltam R$ 8.940</span></div></section></div>
 <section class="panel section" id="pluggyPanel">
 <div class="row"><div><h2>Contas conectadas</h2><div class="muted">Dados consultados diretamente no Nubank e PicPay</div></div><button id="syncBanks" class="btn">Sincronizar bancos</button></div>
-<div id="bankStatus" class="status" role="status">Clique em “Sincronizar bancos” para buscar os dados atuais.</div>
+<div id="bankStatus" class="status" role="status">Sincronização automática ao entrar e a cada 5 minutos enquanto esta página estiver aberta.</div>
 <div class="grid" style="margin-top:12px">
 <section class="panel"><div class="muted">DINHEIRO EM CONTA</div><div class="balance" id="bankCashTotal">—</div><div class="muted" id="bankCashBreakdown">Nubank — · PicPay —</div></section>
 <section class="panel"><div class="muted">INVESTIMENTOS ATIVOS</div><div class="balance" id="bankInvestTotal">—</div><div class="muted" id="bankInvestBreakdown">Nubank — · PicPay —</div></section>
@@ -101,7 +120,7 @@ table{min-width:650px}td,th{padding:14px 15px}tbody tr:hover{background:#ffffff0
 </section>
 <section class="panel section"><div class="row"><h2>Evolução do patrimônio</h2><span class="muted">Histórico salvo</span></div><div class="chartwrap"><canvas id="chart" width="1100" height="300" aria-label="Gráfico de evolução patrimonial"></canvas></div><div id="emptyChart" class="muted">Sincronize seus bancos para acompanhar a evolução do patrimônio.</div></section>
 <section class="panel section"><h2>Últimos registros</h2><div class="tablewrap"><table><thead><tr><th>Data</th><th>Nubank</th><th>PicPay</th><th>Total</th><th>Rendimento informado</th></tr></thead><tbody id="historyRows"></tbody></table></div></section>
-<p class="foot">A área “Contas conectadas” consulta os dados bancários pela integração segura no servidor. A sincronização bancária salva automaticamente um registro diário no histórico; sincronizações com os mesmos valores no mesmo dia não criam pontos duplicados; se os saldos mudarem, uma nova fotografia é registrada. A atualização é feita pela integração bancária. A chave pública do Supabase fica no navegador; nunca coloque aqui uma chave secreta ou senha bancária. A segurança depende do login e das políticas RLS do banco.</p></div>
+<p class="foot">A área “Contas conectadas” consulta os dados bancários pela integração segura no servidor. A consulta automática ocorre ao entrar e a cada 5 minutos enquanto o painel estiver aberto; isso é atualização periódica, não tempo real instantâneo. A sincronização bancária salva automaticamente um registro diário no histórico; sincronizações com os mesmos valores no mesmo dia não criam pontos duplicados; se os saldos mudarem, uma nova fotografia é registrada. A atualização depende também da frequência de atualização disponibilizada pelo Pluggy e pelos bancos. Versão 2.2.0. A chave pública do Supabase fica no navegador; nunca coloque aqui uma chave secreta ou senha bancária. A segurança depende do login e das políticas RLS do banco.</p></div>
 </main>
 <script>
 const SUPABASE_URL='https://georpklgxyqdfofhaktw.supabase.co';
@@ -111,12 +130,13 @@ const $=id=>document.getElementById(id);
 // Guarda somente o e-mail quando o usuário marca a opção; nunca armazena a senha.
 try{const savedEmail=localStorage.getItem('minhaCarteiraRememberEmail');if(savedEmail){$('email').value=savedEmail;$('rememberEmail').checked=true}}catch(_){}
 const money=v=>Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-let user=null,chartRows=[];
+let user=null,chartRows=[],syncInProgress=false,lastBankSyncAt=0;
+const AUTO_SYNC_MS=5*60*1000;
 function status(id,msg,error=false){$(id).textContent=msg;$(id).classList.toggle('error',error)}
 function animateMoney(el,target){const start=performance.now(),duration=850;const from=Number(el.dataset.value||0);function tick(now){const p=Math.min(1,(now-start)/duration),e=1-Math.pow(1-p,3),v=from+(target-from)*e;el.textContent=money(v);if(p<1)requestAnimationFrame(tick);else el.dataset.value=target}requestAnimationFrame(tick)}
 $('loginForm').addEventListener('submit',async e=>{e.preventDefault();const email=$('email').value.trim();try{if($('rememberEmail').checked)localStorage.setItem('minhaCarteiraRememberEmail',email);else localStorage.removeItem('minhaCarteiraRememberEmail')}catch(_){}status('loginStatus','Entrando…');const {data,error}=await db.auth.signInWithPassword({email,password:$('password').value});if(error){status('loginStatus',error.message,true);return}user=data.user;await showApp()});
 $('logout').onclick=async()=>{await db.auth.signOut();user=null;$('app').classList.add('hidden');$('login').classList.remove('hidden')};
-async function showApp(){$('login').classList.add('hidden');$('app').classList.remove('hidden');$('who').textContent=user.email||'Conta conectada';await loadData()}
+async function showApp(){$('login').classList.add('hidden');$('app').classList.remove('hidden');$('who').textContent=user.email||'Conta conectada';await loadData();await syncBanks({automatic:true})}
 async function loadData(){
   const {data:wallet,error:walletError}=await db.from('carteira').select('meta').eq('user_id',user.id).maybeSingle();
   if(walletError){status('bankStatus','Não foi possível carregar as configurações: '+walletError.message,true);return}
@@ -165,8 +185,12 @@ function addInvestmentRow(bank,item){
   const values=[bank,item.name||item.description||item.productName||'Aplicação',item.subtype||item.type||'—',fmtRate(item),money(amountOf(item))];
   values.forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td)});$('bankInvestmentRows').appendChild(tr);
 }
-async function syncBanks(){
-  const button=$('syncBanks');button.disabled=true;button.textContent='Sincronizando…';status('bankStatus','Consultando Nubank e PicPay com segurança…');
+async function syncBanks(options={}){
+  if(syncInProgress || !user || $('app').classList.contains('hidden')) return;
+  syncInProgress=true;
+  lastBankSyncAt=Date.now();
+  const automatic=!!options.automatic;
+  const button=$('syncBanks');button.disabled=true;if(!automatic)button.textContent='Sincronizando…';status('bankStatus',automatic?'Atualizando automaticamente Nubank e PicPay…':'Consultando Nubank e PicPay com segurança…');
   try{
     const {data:sessionData,error:sessionError}=await db.auth.getSession();
     if(sessionError || !sessionData.session) throw new Error('Sua sessão expirou. Saia e entre novamente no painel.');
@@ -216,42 +240,48 @@ async function syncBanks(){
     }
     await loadData();
     const when=result.consultadoEm?new Date(result.consultadoEm).toLocaleString('pt-BR'):new Date().toLocaleString('pt-BR');
-    status('bankStatus',`Sincronização concluída em ${when}. Patrimônio de ${money(cash+invest)} registrado no histórico. ${ni.length+pi.length} aplicações ativas encontradas.`);
+    lastBankSyncAt=Date.now();
+    status('bankStatus',`${automatic?'Atualização automática':'Sincronização'} concluída em ${when}. Patrimônio de ${money(cash+invest)}. ${ni.length+pi.length} aplicações ativas. Próxima consulta em até 5 minutos.`);
   }catch(error){status('bankStatus',error.message||'Não foi possível sincronizar os bancos.',true)}
-  finally{button.disabled=false;button.textContent='Sincronizar bancos'}
+  finally{syncInProgress=false;button.disabled=false;button.textContent='Sincronizar bancos'}
 }
-$('syncBanks').addEventListener('click',syncBanks);
+$('syncBanks').addEventListener('click',()=>syncBanks());
+// Consulta novamente em intervalos de 5 minutos, sem executar em abas ocultas.
+setInterval(()=>{if(user && !$('app').classList.contains('hidden') && !document.hidden && Date.now()-lastBankSyncAt>=AUTO_SYNC_MS)syncBanks({automatic:true})},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden && user && !$('app').classList.contains('hidden') && Date.now()-lastBankSyncAt>=60000)syncBanks({automatic:true})});
 (async()=>{const {data}=await db.auth.getSession();if(data.session){user=data.session.user;await showApp()}})();
 </script>
 <style>
-#music-widget{position:fixed;right:16px;bottom:16px;z-index:9999;font:600 13px system-ui,sans-serif;color:#fff}
-#music-toggle{display:flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:10px 14px;background:rgba(15,23,42,.94);color:#fff;box-shadow:0 6px 22px rgba(0,0,0,.28);cursor:pointer}
-#music-toggle:hover{background:#263449}
-#music-panel{display:none;width:220px;margin-bottom:9px;padding:10px;background:rgba(15,23,42,.97);border:1px solid rgba(255,255,255,.16);border-radius:14px;box-shadow:0 10px 32px rgba(0,0,0,.38)}
+#music-widget{position:fixed;right:18px;bottom:18px;z-index:9999;font:600 12px system-ui,sans-serif;color:#fff}
+#music-toggle{width:46px;height:46px;display:grid;place-items:center;border:1px solid #ffffff28;border-radius:50%;background:linear-gradient(145deg,#293b58f5,#111c2df5);color:#fff;font-size:20px;box-shadow:0 8px 28px #0007;cursor:pointer;backdrop-filter:blur(12px)}
+#music-toggle:hover{transform:translateY(-2px);border-color:#63e6b5;box-shadow:0 10px 30px #63e6b522}
+#music-panel{display:none;width:230px;margin-bottom:10px;padding:12px;background:#101a2af5;border:1px solid #ffffff20;border-radius:16px;box-shadow:0 14px 38px #0008}
 #music-panel.open{display:block}
 #music-panel .music-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px}
-#music-panel .music-heading button{border:0;background:transparent;color:#fff;font-size:18px;cursor:pointer}
-#music-panel iframe{display:block;width:200px;height:200px;border:0;border-radius:8px}
-@media(max-width:600px){#music-widget{right:10px;bottom:10px}#music-panel{width:210px}#music-panel iframe{width:190px;height:190px}}
+#music-panel .music-heading button{border:0;background:transparent;color:#fff;font-size:20px;cursor:pointer}
+#music-panel iframe{display:block;width:204px;height:115px;border:0;border-radius:9px}
+#music-note{font-size:11px;color:#aab8cc;line-height:1.4;margin-top:8px}
+@media(max-width:600px){#music-widget{right:12px;bottom:12px}#music-panel{width:218px}#music-panel iframe{width:192px;height:108px}}
 </style>
 <div id="music-widget" aria-label="Controles de música">
   <div id="music-panel">
-    <div class="music-heading"><span>♫ Minha trilha sonora</span><button type="button" id="music-close" aria-label="Fechar player">×</button></div>
-    <iframe
-      src="https://www.youtube.com/embed/yn5mOWYY_5A?controls=1&rel=0&playsinline=1&enablejsapi=1"
-      title="Música do YouTube"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-      referrerpolicy="strict-origin-when-cross-origin">
-    </iframe>
+    <div class="music-heading"><span>♫ Trilha sonora</span><button type="button" id="music-close" aria-label="Fechar player">×</button></div>
+    <iframe id="music-frame" src="about:blank" title="Música do YouTube" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <div id="music-note">Toque no botão para iniciar a música. A reprodução automática com som pode ser bloqueada pelo navegador.</div>
   </div>
-  <button id="music-toggle" type="button" aria-expanded="false" aria-controls="music-panel"><span aria-hidden="true">♫</span><span>Música</span></button>
+  <button id="music-toggle" type="button" aria-expanded="false" aria-controls="music-panel" title="Abrir música">♫</button>
 </div>
 <script>
 (()=>{
   const toggle=document.getElementById('music-toggle');
   const panel=document.getElementById('music-panel');
   const close=document.getElementById('music-close');
-  function setOpen(open){panel.classList.toggle('open',open);toggle.setAttribute('aria-expanded',String(open));}
+  const frame=document.getElementById('music-frame');
+  let loaded=false;
+  function setOpen(open){
+    panel.classList.toggle('open',open);toggle.setAttribute('aria-expanded',String(open));
+    if(open && !loaded){frame.src='https://www.youtube.com/embed/yn5mOWYY_5A?autoplay=1&controls=1&rel=0&playsinline=1';loaded=true;}
+  }
   toggle.addEventListener('click',()=>setOpen(!panel.classList.contains('open')));
   close.addEventListener('click',()=>setOpen(false));
 })();
